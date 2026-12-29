@@ -8,12 +8,12 @@ plugins {
 // the one the Module is built and run against and the one CI builds from its tag. neoforge.mods.toml names
 // each as ${<name>_range}. The Module's own tags are pipeworks-v<version>, the plugin's default.
 libworks {
-    // Required at load and not bundled (ADR 0005). Capped below the next minor, 0.6, which moves when
+    // Required at load and not bundled (ADR 0005). Capped below its next minor, which moves when
     // the Module takes it.
     upstream('groundworks') {
         // Groundworks' tags are v<version>.
         tagPrefix = 'v'
-        range = '[0.7.0,0.8)'
+        range = '[0.8.0,0.9)'
     }
     // Nested by jar-in-jar, so players install nothing more; FML loads the newest nested copy in range,
     // which runs to the next minor.

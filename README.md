@@ -23,7 +23,7 @@ To play Pipeworks beside every other FactoryWorks mod, install the [FactoryWorks
 - **A Pump.** `pipeworks:pump` draws a still source block beside it into its segment. A source in the fluid tag `pipeworks:infinite_sources`, water by default, is left in place and gives 1,200 mB a second; any other is taken whole, as a bucket would, once the segment has room for 1,000 mB.
 - **An Outlet.** `pipeworks:outlet` sets its segment's fluid down as a source block in the space it faces, a bucket's worth at a time, once that space is empty or replaceable. It never picks fluid up.
 - **An in-line pump.** `pipeworks:inline_pump` sits between two runs and moves fluid from the run behind it to the run in front, 1,200 mB a second by default (`inlinePumpRate` in `pipeworks-server.toml`). Through them it reaches other mods' tanks and machines that only hold fluid and never push or pull it: the run behind draws from every one it touches, and the run in front fills every one it touches, a cauldron included. A closed side keeps one out; a run between two in-line pumps only passes fluid on. It faces away from you as you place it, and a stick turns it round.
-- **Dismantle and drag-laying.** Pipes are a [Groundworks](https://github.com/5thlayer/groundworks) Dismantle Family and are laid by its Stretch: sneak-click a pipe with a pickaxe, then click another to take up the run between them; drag a line of pipes the way belts are laid.
+- **Dismantle and drag-laying.** Pipes are a [Groundworks](https://github.com/5thlayer/groundworks) Dismantle Family and are laid by its Stretch: sneak-click a pipe with a pickaxe, then click another to take up the run between them. To lay a line of pipes, aim with a pipe in hand and press Stretch (`N` by default) to start it, press it again to add an anchor, and click where it ends; a press in the air clears it.
 
 Not yet: pipe-to-ground.
 
@@ -43,7 +43,7 @@ Pipeworks carries a gallery of its features: one working scene each, with a sign
 
 ## Dependencies
 
-**Groundworks** `0.5.5` or later in the 0.5 series is required, and is a separate download. **Jade**, **JEI** and **EMI** are optional, as above.
+**Groundworks** `0.8.0` or later in the 0.8 series is required, and is a separate download. **Jade**, **JEI** and **EMI** are optional, as above.
 
 ## Art
 

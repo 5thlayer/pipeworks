@@ -1,5 +1,5 @@
 # A run of pipes to take up, and a chest with a pickaxe and pipes to lay: sneak-click a pipe with the
-# pickaxe and click another to take up the run between them, and drag a line of pipes to lay one.
+# pickaxe and click another to take up the run between them, and press N with a pipe, then click, to lay one.
 function pipeworks:gallery/clear
 setblock ~6 ~ ~-6 pipeworks:pipe
 setblock ~7 ~ ~-6 pipeworks:pipe

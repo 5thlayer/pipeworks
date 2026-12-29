@@ -38,8 +38,8 @@ import org.jspecify.annotations.Nullable;
  * run that would join them whole (ADR 0005). The gesture, the charge, the detour and the refusals for
  * too few items are Groundworks' own tests.
  *
- * <p>Each test goes through the player's game mode and {@link Raise#press}, as the key's payload
- * presses it.
+ * <p>Each test goes through the player's game mode, {@link Stretches#press} and {@link Raise#press},
+ * as the keys' payloads press them.
  */
 final class PipeStretchTests {
 
@@ -62,7 +62,7 @@ final class PipeStretchTests {
 
     private static void flat(GameTestHelper helper) {
         ListeningPlayer player = holding(helper, 16);
-        click(helper, player, START, true);
+        pressStretch(helper, player, START);
         List<BlockPos> laid = layAsPlanned(helper, player, END);
         expectPositions(helper, laid, row(1, 6, 1));
         expectJoined(helper, laid);
@@ -72,7 +72,7 @@ final class PipeStretchTests {
 
     private static void raised(GameTestHelper helper) {
         ListeningPlayer player = holding(helper, 16);
-        click(helper, player, START, true);
+        pressStretch(helper, player, START);
         for (int press = 0; press < 3; press++) {
             Raise.press(player, false);
         }
@@ -91,7 +91,7 @@ final class PipeStretchTests {
         BlockPos absolute = helper.absolutePos(beside);
         helper.setBlock(beside, PipeworksRegistries.PIPE.get().defaultBlockState());
         ListeningPlayer player = holding(helper, 16);
-        click(helper, player, START, true);
+        pressStretch(helper, player, START);
         List<BlockPos> laid = layAsPlanned(helper, player, END);
         expectPositions(helper, laid, row(1, 6, 1));
         BlockPos leg = helper.absolutePos(new BlockPos(3, 1, 3));
@@ -107,7 +107,7 @@ final class PipeStretchTests {
         fill(helper, new BlockPos(3, 1, 4), Fluids.LAVA);
         fill(helper, new BlockPos(5, 1, 2), Fluids.WATER);
         ListeningPlayer player = holding(helper, 16);
-        click(helper, player, START, true);
+        pressStretch(helper, player, START);
         PlacementPlan plan = plan(helper, player, END);
         if (plan == null || plan.isRefused()) {
             helper.fail("the plan was " + plan, END);
@@ -133,13 +133,13 @@ final class PipeStretchTests {
             fill(helper, far, other);
         }
         ListeningPlayer player = holding(helper, 16);
-        click(helper, player, START, true);
+        pressStretch(helper, player, START);
         PlacementPlan plan = plan(helper, player, END);
         if (plan == null || plan.isRefused() != refused) {
             helper.fail("the plan was " + plan + ", expected refused=" + refused, END);
         }
         if (refused) {
-            click(helper, player, END, false);
+            click(helper, player, END);
             for (BlockPos pos : row(1, 6, 1)) {
                 if (!helper.getBlockState(pos).isAir()) {
                     helper.fail("a refused stretch laid " + helper.getBlockState(pos), pos);
@@ -191,7 +191,7 @@ final class PipeStretchTests {
         if (plan == null || plan.isRefused()) {
             helper.fail("the plan was " + plan, floor);
         }
-        click(helper, player, floor, false);
+        click(helper, player, floor);
         List<BlockPos> laid = new ArrayList<>();
         for (PlacementPlan.Placed placed : plan.blocks()) {
             BlockState there = helper.getLevel().getBlockState(placed.pos());
@@ -264,10 +264,13 @@ final class PipeStretchTests {
         return Placements.planFor(player.level(), player, InteractionHand.MAIN_HAND, player.getMainHandItem(), onTop(helper, floor));
     }
 
-    private static void click(GameTestHelper helper, ListeningPlayer player, BlockPos floor, boolean sneaking) {
-        player.setShiftKeyDown(sneaking);
+    private static void click(GameTestHelper helper, ListeningPlayer player, BlockPos floor) {
         player.gameMode.useItemOn(player, helper.getLevel(), player.getMainHandItem(), InteractionHand.MAIN_HAND, onTop(helper, floor));
-        player.setShiftKeyDown(false);
+    }
+
+    /** A press of the Stretch's key aimed as {@link #click} is, which stores the start. */
+    private static void pressStretch(GameTestHelper helper, ListeningPlayer player, BlockPos floor) {
+        Stretches.press(player, onTop(helper, floor));
     }
 
     private static BlockHitResult onTop(GameTestHelper helper, BlockPos floor) {

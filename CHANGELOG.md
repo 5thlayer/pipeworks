@@ -4,6 +4,8 @@ Written for Consumers: what a mod building against Pipeworks can use, or will se
 
 ## Unreleased
 
+## 0.5.0
+
 - **Breaking**: Pipeworks requires Groundworks 0.8.0 or later, below 0.9. With it, a line of pipes starts with a key of its own, **Stretch**, `N` by default, instead of a sneak-click: press it at a block to start, again to add an anchor, and in the air to clear it; a click lays it as before. With no line started, a sneak-click now places one pipe, as vanilla does. Taking up a run still starts with a sneak-click with a pickaxe. The gallery's Dismantle sign names `N`. A client and server must both be on Groundworks 0.8, and a game test that sneak-clicked to start a line of pipes calls Groundworks' `Stretches.press` instead (5thlayer/groundworks#89).
 
 ## 0.4.3
